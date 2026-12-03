@@ -3,7 +3,8 @@
    2 전환: 단계·실제/이상을 바꾸면 같은 사람의 점이 새 칸으로 미끄러지고, 단계 바 표시가 옆으로 미끄러진다.
      (점의 이동은 같은 사람의 배치 비교이며 권장 경로가 아니다.)
    3 첫 진입: 원이 중심에서 바깥으로 펼쳐지고, 이어서 점이 내려앉는다(페이지를 열 때 한 번).
-   4 대기 모드: 주소에 ?kiosk가 있을 때만. 30초 동안 입력이 없으면 단계를 6초마다 넘기고, 한 바퀴마다 실제/이상을 바꾼다. */
+   4 대기 모드: 주소에 ?kiosk가 있을 때만. 30초 동안 입력이 없으면 단계를 6초마다 넘기고, 한 바퀴마다 실제/이상을 바꾼다.
+     다른 화면(SBRT·Guide·Log)에서 90초 동안 입력이 없으면 열린 창과 보고서를 닫고 Atlas 처음 화면으로 돌아온다. */
 (()=>{
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const EASE='cubic-bezier(.2,.8,.2,1)';
@@ -51,10 +52,12 @@ function bindFocus(){const svg=document.querySelector('.exhibition-plate');if(!s
  svg.addEventListener('pointerleave',()=>set(null));svg.addEventListener('focusin',e=>{const el=e.target.closest('[data-map-field],[data-hot]');if(el)set(el)});svg.addEventListener('focusout',()=>set(null))}
 
 /* ---------- 4. 대기 모드(?kiosk) ---------- */
-if(new URLSearchParams(location.search).has('kiosk')){let idle=null,tick=null;const WAIT=30000,STEP=6000;
+if(new URLSearchParams(location.search).has('kiosk')){let idle=null,tick=null;const WAIT=30000,STEP=6000,BACK=90000;let back=null;
  const badge=document.createElement('div');badge.id='kiosk-badge';badge.textContent='AUTO · 단계별 배치가 자동으로 넘어갑니다';badge.hidden=true;document.body.appendChild(badge);
- const stop=()=>{clearInterval(tick);tick=null;badge.hidden=true;clearTimeout(idle);idle=setTimeout(start,WAIT)};
- const start=()=>{if(route!=='atlas'){stop();return}badge.hidden=false;tick=setInterval(()=>{if(route!=='atlas'){stop();return}exStep=(exStep+1)%4;if(exStep===0)exState=exState==='actual'?'ideal':'actual';render()},STEP)};
+ const goHome=()=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());const rp=document.querySelector('#report');if(rp&&!rp.hidden){rp.hidden=true;document.body.classList.remove('report-open')}
+  if(typeof draftDirty!=='undefined')draftDirty=false;if(route!=='atlas')navigate('atlas');else window.scrollTo({top:0,behavior:'smooth'});stop()};
+ const stop=()=>{clearInterval(tick);tick=null;badge.hidden=true;clearTimeout(idle);clearTimeout(back);idle=setTimeout(start,WAIT);back=setTimeout(()=>{if(route!=='atlas'||scrollY>0||document.querySelector('dialog[open]'))goHome()},BACK)};
+ const start=()=>{if(route!=='atlas')return;badge.hidden=false;tick=setInterval(()=>{if(route!=='atlas'){clearInterval(tick);tick=null;badge.hidden=true;return}exStep=(exStep+1)%4;if(exStep===0)exState=exState==='actual'?'ideal':'actual';render()},STEP)};
  ['pointerdown','keydown','wheel','touchstart'].forEach(ev=>addEventListener(ev,stop,{passive:true}));addEventListener('pointermove',e=>{if(e.movementX||e.movementY)stop()},{passive:true});stop()}
 
 /* 첫 화면이 이미 그려져 있으면 바로 연출 */
