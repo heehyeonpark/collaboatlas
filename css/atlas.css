@@ -542,3 +542,8 @@ body .app-shell>main,body[data-app-section=home] .app-shell>main,body:has(main .
 .ex-final,.model-ex,.model-ex>*{min-width:0;max-width:100%}
 .plate-map,.evidence-plate,.integrated-source{overflow-x:auto;-webkit-overflow-scrolling:touch}
 }
+/* 2026-12 넓은 화면 헤더(≥701px): 로고와 사이트맵·다크/라이트 버튼을 화면 폭에 비례해 키움. 헤더 높이 104px는 유지 */
+@media(min-width:701px){
+body>header .brand .custom-logo{width:clamp(220px,13vw,340px);height:auto}
+body>header #sitemap-open,body>header #theme-toggle{min-height:44px;padding:clamp(8px,.55vw,14px) clamp(12px,.9vw,22px);font-size:clamp(12px,.72vw,18px);font-weight:600;line-height:1.25;white-space:nowrap}
+}
