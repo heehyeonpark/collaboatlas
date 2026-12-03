@@ -513,6 +513,41 @@ aside #app-modes a.active :is(b,small,span),aside #app-modes a[aria-current=page
 @media(prefers-reduced-motion:reduce){.path-plate .signal-ring{animation:none}}
 .p54-legend{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:12px;font-size:13px;color:var(--muted)}.p54-legend span{display:inline-flex;gap:6px;align-items:center}
 .p54-note{font-size:13px;color:var(--muted);max-width:90ch}
+/* 2026-12 휴대폰 공통 뼈대(≤700px): 헤더 한 줄·로고 하나, 왼쪽 기둥 대신 Atlas·SBRT·Guide·Log 가로 탭(위에 고정), 넓은 그림·표는 요소 안에서만 스크롤 */
+@media(max-width:700px){
+html,body{overflow-x:clip}
+body>header{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;gap:6px 12px;height:auto;min-height:0;padding:10px 14px}
+body>header>:not(.brand,#sitemap-open,#theme-toggle){display:none!important}
+body>header .brand{grid-column:1;grid-row:1/3;order:0;min-width:0;margin:0;justify-self:start}
+body>header .brand .custom-logo{width:min(100%,260px);height:auto}
+body>header #sitemap-open,body>header #theme-toggle{grid-column:2;order:0;margin:0;min-height:44px;padding:8px 12px;font-size:14px;font-weight:600;line-height:1.25;white-space:nowrap;justify-self:stretch}
+body>header #sitemap-open{grid-row:1}
+body>header #theme-toggle{grid-row:2}
+body .app-shell,body[data-app-section] .app-shell,body:has(main .ex) .app-shell{display:block;min-height:0}
+body .app-shell>aside,body[data-app-section] .app-shell>aside,body:has(main .ex) .app-shell>aside{display:block;position:sticky;top:0;z-index:30;padding:0;background:var(--paper);border-right:0;border-bottom:1px solid var(--ink)}
+body .app-shell>aside>:not(#app-modes){display:none!important}
+body .app-shell>aside #app-modes,body[data-app-section=home] .app-shell>aside #app-modes{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0;width:100%;border:0}
+body .app-shell>aside #app-modes>a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:50px;margin:0;padding:8px 2px 7px;border:0;border-right:1px solid var(--line);box-shadow:none;background:none;color:var(--ink);text-align:center}
+body .app-shell>aside #app-modes>a:last-child{border-right:0}
+body .app-shell>aside #app-modes>a>span{display:none}
+body .app-shell>aside #app-modes>a>b{font-size:16px;line-height:1.1;letter-spacing:-.3px;white-space:nowrap}
+body .app-shell>aside #app-modes>a>small{font-size:10px;line-height:1.2;color:var(--muted);white-space:nowrap}
+body .app-shell>aside #app-modes>a:is(.active,[aria-current=page]),body[data-app-section=home] .app-shell>aside #app-modes>a.mode-home{background:var(--ink);color:var(--paper);box-shadow:inset 0 -3px var(--accent)}
+body .app-shell>aside #app-modes>a:is(.active,[aria-current=page]) :is(b,small),body[data-app-section=home] .app-shell>aside #app-modes>a.mode-home :is(b,small){color:var(--paper)}
+body .app-shell>main,body[data-app-section=home] .app-shell>main,body:has(main .ex) .app-shell>main{min-width:0;max-width:100%;padding:16px 14px 28px}
+.ex-top h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ex-top{flex-wrap:wrap;padding-bottom:8px}
+.ex-stages{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ex-stages>button:nth-of-type(3){border-inline-start:0}
+.ex-stages>button:nth-of-type(n+3){border-top:1px solid var(--line)}
+.ex-final,.model-ex,.model-ex>*{min-width:0;max-width:100%}
+.plate-map,.evidence-plate,.integrated-source{overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
+/* 2026-12 넓은 화면 헤더(≥701px): 로고와 사이트맵·다크/라이트 버튼을 화면 폭에 비례해 키움. 헤더 높이 104px는 유지 */
+@media(min-width:701px){
+body>header .brand .custom-logo{width:clamp(220px,13vw,340px);height:auto}
+body>header #sitemap-open,body>header #theme-toggle{min-height:44px;padding:clamp(8px,.55vw,14px) clamp(12px,.9vw,22px);font-size:clamp(12px,.72vw,18px);font-weight:600;line-height:1.25;white-space:nowrap}
+}
 </style></head><body><header><a href="#atlas" class="brand" aria-label="CollaboAtlas 전체 지도"><img class="custom-logo logo-light" src="assets/wordmark/CollaboAtlas_custom_header_light.svg" alt="CollaboAtlas — DESIGNER × AI"><img class="custom-logo logo-dark" src="assets/wordmark/CollaboAtlas_custom_header_dark.svg" alt="CollaboAtlas — DESIGNER × AI"></a><span class="header-context">ANATOMY OF<br>DESIGN COLLABORATION</span><div class="field-switch"><small>REFERENCE DOMAIN / 참고 분야</small><div id="field-switch"></div></div><button id="sitemap-open" type="button" aria-haspopup="dialog" aria-controls="sitemap-panel">사이트맵</button><button id="theme-toggle" type="button" aria-label="다크 모드로 전환" aria-pressed="false">◐ Dark / 다크</button></header><div class="app-shell"><aside><nav id="app-modes" aria-label="두 핵심 기능"></nav><div class="index-caption">INDEX / READ · EXPLORE · RECORD</div><nav id="navigation"></nav><div class="sidebar-note"><i></i>관계는 고정되지 않는다.<br>역할과 판단을 함께 읽는다.<small>SURVEY n=43 / INTERVIEWS n=12</small></div></aside><main id="main" tabindex="-1"><p class="loading">Loading the atlas / 연구 지도를 불러오는 중입니다.</p></main></div><footer><span>SBRT / RESEARCH → PRACTICE</span><span>DATA · CONCEPT · RECORD</span><span>LOCAL-FIRST / ON THIS DEVICE</span></footer><div id="toast" role="status" aria-live="polite"></div><dialog id="confirm-dialog" aria-labelledby="confirm-title"><h2 id="confirm-title"></h2><p id="confirm-body"></p><div class="button-row"><button id="confirm-cancel">Cancel / 취소</button><button id="confirm-apply" class="danger">확인한 범위 삭제</button></div></dialog><section id="report" hidden></section><input id="backup-input" type="file" accept="application/json,.json" hidden><script>const AI=['Ge','As','Ad','Co'], HUMAN=['E','I','O','V'];
 const ROLES={Ge:{en:'Generator',ko:'생성자',action:'요청을 여러 대안으로 펼칩니다.',file:'04_AI_role_diagrams/Generator.svg'},As:{en:'Assistant',ko:'보조자',action:'사람이 정한 작업 범위를 수행합니다.',file:'04_AI_role_diagrams/Assistant.svg'},Ad:{en:'Advisor',ko:'조언자',action:'기존 안을 검토하고 피드백을 제공합니다.',file:'04_AI_role_diagrams/Advisor.svg'},Co:{en:'Co-creator',ko:'공동 창작자',action:'공유한 작업 대상을 대화하며 발전시킵니다.',file:'04_AI_role_diagrams/Co_creator.svg'},E:{en:'Evaluator',ko:'평가자',action:'기준에 비추어 선택하거나 제외합니다.',file:'05_designer_role_diagrams/Evaluator.svg'},I:{en:'Interpreter',ko:'해석자',action:'맥락에 비추어 의미를 해석하고 재구성합니다.',file:'05_designer_role_diagrams/Interpreter.svg'},O:{en:'Orchestrator',ko:'조율자',action:'도구·작업·자원과 순서를 조율합니다.',file:'05_designer_role_diagrams/Orchestrator.svg'},V:{en:'Value-creator',ko:'가치 창출자',action:'목적과 가치를 정의하고 판단에 반영합니다.' ,file:'05_designer_role_diagrams/Value_creator.svg'}};
 const FIELDS={A:{en:'Symbols & Meaning',ko:'기호·의미 중심',includes:'시각·정보·브랜딩·디지털미디어',color:'#E94B29',file:'01_fields/A_field.svg',focus:'기호가 맥락 속에서 어떤 의미로 읽히는가',boundary:'메시지의 해석과 의미 전달을 중심으로 살펴봅니다.'},B:{en:'Things & Artifacts',ko:'사물·인공물 중심',includes:'제품·패션·텍스타일·산업공예',color:'#286B9A',file:'01_fields/B_field.svg',focus:'형태·재료·제작 조건이 사용 경험을 어떻게 만드는가',boundary:'물리적 형태와 물성, 제작 가능성을 함께 살펴봅니다.'},C:{en:'Actions & Interaction',ko:'행동·인터랙션 중심',includes:'UI/UX·인터랙션',color:'#34735C',file:'01_fields/C_field.svg',focus:'사람의 행동과 환경의 응답은 어떻게 이어지는가',boundary:'사용자 행동과 인터페이스·환경의 접점을 살펴봅니다.'},D:{en:'Systems & Services',ko:'시스템·서비스 중심',includes:'서비스·경험·융합·전략',color:'#77568D',file:'01_fields/D_field.svg',focus:'이해관계자·자원·운영이 어떤 관계로 연결되는가',boundary:'관계와 운영 구조, 서비스의 전체 작동을 살펴봅니다.'}};
@@ -935,9 +970,9 @@ function slideDots(before){if(still||!before.size)return;
  document.querySelectorAll('.field-inset .inset-pair tspan+tspan, .field-inset .inset-ko:last-of-type').forEach(t=>t.animate([{opacity:.15},{opacity:1}],{duration:500,easing:'ease-out'}))}
 function placeStage(prev){const bar=document.querySelector('.ex-stages');if(!bar)return;const on=bar.querySelector('button[aria-pressed="true"]');if(!on)return;
  const col=getComputedStyle(on).backgroundColor;let ind=bar.querySelector('.ex-stage-ind');if(!ind){ind=document.createElement('i');ind.className='ex-stage-ind';bar.prepend(ind)}
- ind.style.background=col;bar.classList.add('has-ind');const b=bar.getBoundingClientRect(),r=on.getBoundingClientRect(),next={left:r.left-b.left,width:r.width};
- if(prev&&!still){ind.animate([{left:prev.left+'px',width:prev.width+'px'},{left:next.left+'px',width:next.width+'px'}],{duration:480,easing:EASE})}
- ind.style.left=next.left+'px';ind.style.width=next.width+'px';stageInd=next}
+ ind.style.background=col;bar.classList.add('has-ind');const b=bar.getBoundingClientRect(),r=on.getBoundingClientRect(),next={left:r.left-b.left-bar.clientLeft,width:r.width,top:r.top-b.top-bar.clientTop,height:r.height};
+ if(prev&&!still){ind.animate([{left:prev.left+'px',width:prev.width+'px',top:(prev.top??next.top)+'px',height:(prev.height??next.height)+'px'},{left:next.left+'px',width:next.width+'px',top:next.top+'px',height:next.height+'px'}],{duration:480,easing:EASE})}
+ ind.style.left=next.left+'px';ind.style.width=next.width+'px';ind.style.top=next.top+'px';ind.style.height=next.height+'px';ind.style.bottom='auto';stageInd=next}
 
 /* ---------- 3. 첫 진입 ---------- */
 function enter(){if(entered||still)return;const svg=document.querySelector('.exhibition-plate');const g=svg?.querySelector('.m07c');if(!g)return;entered=true;
