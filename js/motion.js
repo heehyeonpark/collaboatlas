@@ -21,9 +21,9 @@ function slideDots(before){if(still||!before.size)return;
  document.querySelectorAll('.field-inset .inset-pair tspan+tspan, .field-inset .inset-ko:last-of-type').forEach(t=>t.animate([{opacity:.15},{opacity:1}],{duration:500,easing:'ease-out'}))}
 function placeStage(prev){const bar=document.querySelector('.ex-stages');if(!bar)return;const on=bar.querySelector('button[aria-pressed="true"]');if(!on)return;
  const col=getComputedStyle(on).backgroundColor;let ind=bar.querySelector('.ex-stage-ind');if(!ind){ind=document.createElement('i');ind.className='ex-stage-ind';bar.prepend(ind)}
- ind.style.background=col;bar.classList.add('has-ind');const b=bar.getBoundingClientRect(),r=on.getBoundingClientRect(),next={left:r.left-b.left,width:r.width};
- if(prev&&!still){ind.animate([{left:prev.left+'px',width:prev.width+'px'},{left:next.left+'px',width:next.width+'px'}],{duration:480,easing:EASE})}
- ind.style.left=next.left+'px';ind.style.width=next.width+'px';stageInd=next}
+ ind.style.background=col;bar.classList.add('has-ind');const b=bar.getBoundingClientRect(),r=on.getBoundingClientRect(),next={left:r.left-b.left-bar.clientLeft,width:r.width,top:r.top-b.top-bar.clientTop,height:r.height};
+ if(prev&&!still){ind.animate([{left:prev.left+'px',width:prev.width+'px',top:(prev.top??next.top)+'px',height:(prev.height??next.height)+'px'},{left:next.left+'px',width:next.width+'px',top:next.top+'px',height:next.height+'px'}],{duration:480,easing:EASE})}
+ ind.style.left=next.left+'px';ind.style.width=next.width+'px';ind.style.top=next.top+'px';ind.style.height=next.height+'px';ind.style.bottom='auto';stageInd=next}
 
 /* ---------- 3. 첫 진입 ---------- */
 function enter(){if(entered||still)return;const svg=document.querySelector('.exhibition-plate');const g=svg?.querySelector('.m07c');if(!g)return;entered=true;
